@@ -1,38 +1,143 @@
-.App {
-  text-align: center;
+:root {
+    --bg: #ffffff;
+    --text: #222222;
+    --card: #2675c4;
+    --nav-bg: #2675c4;
+    --muted: #6c757d;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html,
+body {
+    height: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.navbar {
+    background-color: var(--nav-bg) !important;
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.card {
+    background-color: var(--card);
+    color: var(--text);
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.muted {
+    color: var(--muted);
+    transition: color 0.35s ease;
+}
+
+/* Dark mode overrides */
+body.dark-mode {
+    --bg: #121212;
+    --text: #e9ecef;
+    --card: #1e1e1e;
+    --nav-bg: #1b1b1b;
+    --muted: #c2c2c2;
+}
+
+/* Prevent Bootstrap bg-* classes from snapping colors */
+.bg-light,
+.bg-white {
+    background-color: inherit !important;
+}
+
+/* Hero Section */
+#home {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    transition: background-color 0.35s ease;
+}
+
+body.dark-mode #home {
+    background: linear-gradient(135deg, #1b1b1b, #121212);
+}
+
+/* About Section */
+#about {
+    background-color: #f8f9fa;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body.dark-mode #about {
+    background-color: #1e1e1e;
+    color: #f1f1f1;
+}
+
+/* Projects Section */
+#projects {
+    background-color: #ffffff;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body.dark-mode #projects {
+    background-color: #121212;
+    color: #f1f1f1;
+}
+
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Contact Section */
+#contact {
+    background-color: #f8f9fa;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body.dark-mode #contact {
+    background-color: #1c1c1c;
+    color: #f1f1f1;
+}
+
+form input,
+form textarea {
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--card);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+    /* Ensure it is visible */
+}
+
+.dark .profile-pic {
+    /* Don't hide the image in dark mode */
+    opacity: 1;
+}
+
+body.dark-mode .profile-pic {
+    opacity: 1;
 }
